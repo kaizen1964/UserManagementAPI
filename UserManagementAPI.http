@@ -1,0 +1,43 @@
+@UserManagementAPI_HostAddress = http://localhost:5201
+@Token = SuperSecretDevToken123
+
+### Get all users (GET)
+GET {{UserManagementAPI_HostAddress}}/users
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+### Create a new user (POST)
+POST {{UserManagementAPI_HostAddress}}/users
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+{
+  "name": "Ola Nordmann2",
+  "email": "ola.nordmann@norsk.no"
+}
+
+### Get a specific user (GET)
+GET {{UserManagementAPI_HostAddress}}/users/1
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+### Update an existing user (PUT)
+PUT {{UserManagementAPI_HostAddress}}/users/1
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{Token}}
+
+{
+  "name": "Ola Nordmann Updated",
+  "email": "ola.updated@example.com"
+}
+
+### Delete a user (DELETE)
+DELETE {{UserManagementAPI_HostAddress}}/users/1
+Authorization: Bearer {{Token}}
+
+### Get all users to verify deletion (GET)
+GET {{UserManagementAPI_HostAddress}}/users
+Accept: application/json
+Authorization: Bearer {{Token}}
